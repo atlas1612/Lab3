@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        xmlns:models="using:Lab3.Models"
+        x:Class="Lab3.Views.MainWindow"
+        Width="700"
+        Height="400"
+        Title="Projekt CSV">
+
+    <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,Auto" Margin="20">
+
+        <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="0,0,20,20" Padding="5">
+
+            <dg:DataGrid x:Name="Tabela" AutoGenerateColumns="False">
+                <dg:DataGrid.Columns>
+                    <dg:DataGridTextColumn Header="ID" Binding="{Binding Id}" x:DataType="models:Pracownik"/>
+                    <dg:DataGridTextColumn Header="Imie" Binding="{Binding Imie}" x:DataType="models:Pracownik"/>
+                    <dg:DataGridTextColumn Header="Nazwisko" Binding="{Binding Nazwisko}" x:DataType="models:Pracownik"/>
+                    <dg:DataGridTextColumn Header="Wiek" Binding="{Binding Wiek}" x:DataType="models:Pracownik"/>
+                    <dg:DataGridTextColumn Header="Stanowisko" Binding="{Binding Stanowisko}" x:DataType="models:Pracownik"/>
+                </dg:DataGrid.Columns>
+            </dg:DataGrid>
+
+        </Border>
+
+        <StackPanel Grid.Row="0" Grid.Column="1" Spacing="20">
+            <Button Content="Dodaj" Width="120" Click="Dodaj_Click"/>
+            <Button Content="Usun" Width="120" Click="Usun_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="80">
+            <Button Content="Zapis do .csv" Width="160" Click="ZapiszCsv_Click"/>
+            <Button Content="Odczyt z .csv" Width="160" Click="OdczytajCsv_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

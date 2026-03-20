@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Lab3.Views.OknoDodawania"
+        Width="350"
+        Height="350"
+        Title="Dodaj pracownika">
+
+    <StackPanel Margin="20" Spacing="10">
+
+        <TextBlock Text="Imie"/>
+        <TextBox x:Name="PoleImie"/>
+
+        <TextBlock Text="Nazwisko"/>
+        <TextBox x:Name="PoleNazwisko"/>
+
+        <TextBlock Text="Wiek"/>
+        <TextBox x:Name="PoleWiek"/>
+
+        <TextBlock Text="Stanowisko"/>
+        <ComboBox x:Name="PoleStanowisko" SelectedIndex="0">
+            <ComboBoxItem Content="Programista"/>
+            <ComboBoxItem Content="Tester"/>
+            <ComboBoxItem Content="Manager"/>
+        </ComboBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,15,0,0">
+            <Button Content="OK" Width="100" Click="OK_Click"/>
+            <Button Content="Anuluj" Width="100" Click="Anuluj_Click"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>
