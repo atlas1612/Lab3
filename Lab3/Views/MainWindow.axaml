@@ -3,7 +3,7 @@
         xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
         xmlns:models="using:Lab3.Models"
         x:Class="Lab3.Views.MainWindow"
-        Width="900"
+        Width="1100"
         Height="400"
         Title="Projekt CSV">
 
@@ -33,6 +33,7 @@
             <Button Content="Odczyt z .csv" Width="160" Click="OdczytajCsv_Click"/>
             <Button Content="Zapisz XML" Click="ZapiszXml_Click"/>
             <Button Content="Odczytaj XML" Click="OdczytajXml_Click"/>
+            <Button Content="Zapisz JSON" Click="ZapiszJson_Click"/>
         </StackPanel>
 
     </Grid>

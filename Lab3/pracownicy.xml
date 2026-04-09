@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfPracownik xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Pracownik>
+    <Id>1</Id>
+    <Imie>Milozs</Imie>
+    <Nazwisko>pURCE</Nazwisko>
+    <Wiek>21</Wiek>
+    <Stanowisko>Programista</Stanowisko>
+  </Pracownik>
+  <Pracownik>
+    <Id>2</Id>
+    <Imie>olo</Imie>
+    <Nazwisko>oLAF</Nazwisko>
+    <Wiek>43</Wiek>
+    <Stanowisko>Manager</Stanowisko>
+  </Pracownik>
+  <Pracownik>
+    <Id>3</Id>
+    <Imie>DIDDDY</Imie>
+    <Nazwisko>JAFJ</Nazwisko>
+    <Wiek>21</Wiek>
+    <Stanowisko>Manager</Stanowisko>
+  </Pracownik>
+</ArrayOfPracownik>

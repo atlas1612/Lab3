@@ -10,6 +10,7 @@ using System.Xml.Serialization;
 using System.Text.Json;
 using System.Collections.Generic;
 
+
 namespace Lab3.Views;
 
 public partial class MainWindow : Window
@@ -184,6 +185,27 @@ public partial class MainWindow : Window
                 pracownicy.Add(p);
 
             nextId = pracownicy.Any() ? pracownicy.Max(p => p.Id) + 1 : 1;
+        }
+    }
+    private async void ZapiszJson_Click(object? sender, RoutedEventArgs e)
+    {
+        var plik = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = "Zapisz JSON",
+            SuggestedFileName = "pracownicy.json",
+            FileTypeChoices = new[]
+            {
+                new FilePickerFileType("Pliki JSON")
+                {
+                    Patterns = new[] { "*.json" }
+                }
+            }
+        });
+
+        if (plik != null)
+        {
+            string json = JsonSerializer.Serialize(pracownicy.ToList());
+            File.WriteAllText(plik.Path.LocalPath, json);
         }
     }
 }
