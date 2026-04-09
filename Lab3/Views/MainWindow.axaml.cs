@@ -6,6 +6,9 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Lab3.Models;
+using System.Xml.Serialization;
+using System.Text.Json;
+using System.Collections.Generic;
 
 namespace Lab3.Views;
 
@@ -130,5 +133,57 @@ public partial class MainWindow : Window
             nextId = pracownicy.Max(p => p.Id) + 1;
         else
             nextId = 1;
+    }
+    
+    private async void ZapiszXml_Click(object? sender, RoutedEventArgs e)
+    {
+        var plik = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = "Zapisz XML",
+            SuggestedFileName = "pracownicy.xml",
+            FileTypeChoices = new[]
+            {
+                new FilePickerFileType("Pliki XML")
+                {
+                    Patterns = new[] { "*.xml" }
+                }
+            }
+        });
+
+        if (plik != null)
+        {
+            var serializer = new XmlSerializer(typeof(List<Pracownik>));
+            using var writer = new StreamWriter(plik.Path.LocalPath);
+            serializer.Serialize(writer, pracownicy.ToList());
+        }
+    }
+    private async void OdczytajXml_Click(object? sender, RoutedEventArgs e)
+    {
+        var pliki = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "Odczytaj XML",
+            AllowMultiple = false,
+            FileTypeFilter = new[]
+            {
+                new FilePickerFileType("Pliki XML")
+                {
+                    Patterns = new[] { "*.xml" }
+                }
+            }
+        });
+
+        if (pliki.Count > 0)
+        {
+            var serializer = new XmlSerializer(typeof(List<Pracownik>));
+            using var reader = new StreamReader(pliki[0].Path.LocalPath);
+
+            var lista = (List<Pracownik>)serializer.Deserialize(reader);
+
+            pracownicy.Clear();
+            foreach (var p in lista)
+                pracownicy.Add(p);
+
+            nextId = pracownicy.Any() ? pracownicy.Max(p => p.Id) + 1 : 1;
+        }
     }
 }
